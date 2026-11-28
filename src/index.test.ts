@@ -4,7 +4,7 @@ import { unified } from "unified";
 import rehypeParse from "rehype-parse";
 import rehypeStringify from "rehype-stringify";
 import { VFile } from "vfile";
-import rehypeHyphenate, { type Options } from "./index";
+import rehypeHyphenate, { type Options } from "./index.ts";
 
 // Soft hyphens are invisible: show them as "·" to compare.
 async function run(html: string, options?: Options, path?: string) {

@@ -8,7 +8,7 @@ German patterns.
 
 ```bash
 # in the repository root: the package exports dist/
-bun install && bun run build
+npm install && npm run build
 
 cd example
 npm install

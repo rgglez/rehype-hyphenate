@@ -12,7 +12,7 @@ tags:
 	@git tag --sort=-v:refname
 
 test:
-	@bun test src
+	@npm test
 
 patch:
 	@echo "$(CURRENT_VERSION) → $(NEXT_VERSION)"

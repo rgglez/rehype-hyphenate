@@ -140,14 +140,14 @@ them as an invisible character.
 ## Development
 
 ```bash
-bun install
-bun test src
-bun run build
+npm install
+npm test
+npm run build
 ```
 
 ## Release
 
-The `Makefile` drives the release. It needs `node`, `bun`, a `git` remote
+The `Makefile` drives the release. It needs `node` (22.18 or later), a `git` remote
 named `origin`, and an npm session with publish rights on the `@rgglez`
 scope (`npm login`).
 
@@ -169,7 +169,7 @@ Later releases:
 
 ```bash
 make patch     # 0.1.0 → 0.1.1: commit, tag v0.1.1, push branch and tag
-make publish   # bun test, then npm publish --access public
+make publish   # npm test, then npm publish --access public
 ```
 
 `make publish` runs the tests first, and npm runs `prepublishOnly` (`tsc`),
