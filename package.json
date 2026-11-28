@@ -1,0 +1,49 @@
+{
+  "name": "@rgglez/rehype-hyphenate",
+  "version": "0.1.0",
+  "description": "rehype plugin that inserts soft hyphens at build time with TeX (Liang) hyphenation patterns, following each element's lang attribute.",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "test": "bun test src",
+    "prepublishOnly": "tsc"
+  },
+  "keywords": [
+    "rehype",
+    "rehype-plugin",
+    "unified",
+    "hast",
+    "hyphenation",
+    "hyphens",
+    "soft-hyphen",
+    "typography",
+    "astro"
+  ],
+  "author": "Rodolfo González González",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rgglez/rehype-hyphenate.git"
+  },
+  "dependencies": {
+    "@types/hast": "^3.0.5",
+    "hyphen": "^1.14.1",
+    "vfile": "^6.0.3"
+  },
+  "devDependencies": {
+    "@types/bun": "latest",
+    "rehype-parse": "^9.0.1",
+    "rehype-stringify": "^10.0.1",
+    "typescript": "^5.9.3",
+    "unified": "^11.0.5"
+  }
+}

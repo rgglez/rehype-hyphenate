@@ -1,0 +1,139 @@
+---
+import type { MarkdownInstance } from "astro";
+
+// Markdown goes through markdown.rehypePlugins, so these texts arrive with
+// soft hyphens already in their HTML. This .astro page itself does not.
+const texts = Object.values(
+  import.meta.glob<MarkdownInstance<{ lang: string; title: string }>>(
+    "../texts/*.md",
+    { eager: true }
+  )
+);
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>rehype-hyphenate example</title>
+    <!-- Global: the rules must reach the Markdown HTML and the markers added
+         by the script, which carry no Astro scope attribute. -->
+    <style is:global>
+      :root {
+        --width: 14em;
+      }
+      body {
+        max-width: 72rem;
+        margin: 2rem auto;
+        padding: 0 1rem;
+        font-family: system-ui, sans-serif;
+        line-height: 1.5;
+      }
+      form {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem 1.5rem;
+        margin: 1.5rem 0 2rem;
+      }
+      main {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, var(--width));
+        gap: 2rem;
+      }
+      article {
+        font-family: Georgia, serif;
+      }
+      article h2 {
+        font-family: system-ui, sans-serif;
+        font-size: 1rem;
+      }
+      /* hyphens: manual breaks only at soft hyphens; none ignores them. */
+      article p {
+        text-align: justify;
+        hyphens: manual;
+        text-wrap: pretty;
+      }
+      .no-hyphens article p {
+        hyphens: none;
+      }
+      .no-pretty article p {
+        text-wrap: wrap;
+      }
+      .point::before {
+        content: "·";
+        color: crimson;
+        font-weight: bold;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>@rgglez/rehype-hyphenate</h1>
+      <p>
+        Soft hyphens inserted at build time with TeX (Liang) patterns, chosen
+        by each element's <code>lang</code>. The browser breaks the lines.
+        {" "}<a href="https://github.com/rgglez/rehype-hyphenate">Source</a>
+      </p>
+      <form id="controls">
+        <label>
+          <input type="checkbox" name="hyphens" checked />
+          Soft hyphens (<code>hyphens: manual</code>)
+        </label>
+        <label>
+          <input type="checkbox" name="pretty" checked />
+          <code>text-wrap: pretty</code>
+        </label>
+        <label>
+          <input type="checkbox" name="points" />
+          Show break points
+        </label>
+        <label>
+          Column width
+          <input type="range" name="width" min="8" max="40" value="14" />
+          <output name="widthValue">14em</output>
+        </label>
+      </form>
+    </header>
+
+    <main>
+      {
+        texts.map(({ frontmatter, Content }) => (
+          <article lang={frontmatter.lang}>
+            <h2>{frontmatter.title}</h2>
+            <Content />
+          </article>
+        ))
+      }
+    </main>
+
+    <script>
+      const form = document.querySelector<HTMLFormElement>("#controls")!;
+      const field = (name: string) =>
+        form.elements.namedItem(name) as HTMLInputElement;
+      const articles = [...document.querySelectorAll("article")];
+      const originals = articles.map(article => article.innerHTML);
+
+      function update() {
+        const body = document.body.classList;
+        body.toggle("no-hyphens", !field("hyphens").checked);
+        body.toggle("no-pretty", !field("pretty").checked);
+
+        const width = `${field("width").value}em`;
+        document.documentElement.style.setProperty("--width", width);
+        field("widthValue").value = width;
+
+        // Wrap each soft hyphen in a marker; the hyphen stays inside, so the
+        // line can still break there.
+        const points = field("points").checked;
+        articles.forEach((article, i) => {
+          article.innerHTML = points
+            ? originals[i].replaceAll("\u00AD", '<span class="point">\u00AD</span>')
+            : originals[i];
+        });
+      }
+
+      form.addEventListener("input", update);
+      update();
+    </script>
+  </body>
+</html>
