@@ -145,37 +145,33 @@ npm test
 npm run build
 ```
 
-## Release
+## Makefile
 
-The `Makefile` drives the release. It needs `node` (22.18 or later), a `git` remote
-named `origin`, and an npm session with publish rights on the `@rgglez`
-scope (`npm login`).
+| Target | What it does |
+| :----- | :----------- |
+| `make tags` | Lists the existing git tags, newest first. |
+| `make test` | Runs the tests (`npm test`). |
+| `make patch` | Bumps the patch number in `package.json` (`0.1.0` → `0.1.1`), commits, tags `v0.1.1`, and pushes the branch and the tag to `origin`. |
+| `make publish` | Runs `make test`, then `npm publish --access public`. npm runs `prepublishOnly` (`tsc`) first, so `dist/` is rebuilt before upload. |
 
-First release (the version in `package.json` is already `0.1.0`):
+`make patch` only bumps the patch number. For a minor or major release, edit
+`version` in `package.json`, then commit, tag and push by hand.
 
-1. Create the repository `rgglez/rehype-hyphenate` on GitHub and push `main`.
-2. In **Settings → Pages**, set **Source** to **GitHub Actions**. The workflow
-   in `.github/workflows/pages.yml` publishes the example on every push to
-   `main`.
-3. Tag the version and publish:
+To publish a release:
+
+1. In `package.json`, change the scope in `name` (`@rgglez`) to an npm scope
+   you have publish rights on, and log in with `npm login`.
+2. Bump the version, tag it and push:
 
    ```bash
-   git tag v0.1.0
-   git push origin v0.1.0
-   make publish
+   make patch
    ```
 
-Later releases:
+3. Test and publish:
 
-```bash
-make patch     # 0.1.0 → 0.1.1: commit, tag v0.1.1, push branch and tag
-make publish   # npm test, then npm publish --access public
-```
-
-`make publish` runs the tests first, and npm runs `prepublishOnly` (`tsc`),
-so `dist/` is always rebuilt before upload. `make tags` lists the existing
-tags. `make patch` only bumps the patch number; for a minor or major release,
-edit `version` in `package.json`, then commit, tag and push by hand.
+   ```bash
+   make publish
+   ```
 
 ## Live example
 

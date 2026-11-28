@@ -27,6 +27,17 @@ The site always uses the `/rehype-hyphenate/` base path from
 
 `http://localhost:4321/` without the path returns 404.
 
+## Deploy to GitHub Pages
+
+The workflow in `.github/workflows/pages.yml` builds the library and this
+example, then publishes `example/dist` on every push to `main`.
+
+1. Push the repository to GitHub.
+2. In **Settings → Pages**, set **Source** to **GitHub Actions**. Without
+   this, the deploy job fails with `Failed to create deployment (status: 404)`.
+3. In a fork, change `site` and `base` in `astro.config.mjs` to your own
+   GitHub Pages URL and repository name.
+
 ## What it shows
 
 Each text is a justified column. The controls change only CSS and the page
